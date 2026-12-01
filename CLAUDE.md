@@ -56,7 +56,7 @@ Um `[ERRO] ...` significa que um trecho de busca não bate mais com o original: 
 - Na barra verde do topo a bolinha é escura (senão some no fundo verde).
 - **Botão "Quero assistir ao vivo" sempre na primeira dobra** (testado em 360x640, 375x667, 390x664,
   412x780, 1280x620, 1366x657, 1440x760 e 1920x940). Ao mexer no topo, meça de novo.
-- **KV do topo = arte dos 7 palestrantes** (`online/assets/kv-speakers-{480,760,1080}.webp`, 1080x1350).
+- **KV do topo = arte dos 7 palestrantes** (`online/assets/kv-speakers-v2-{480,760,1080}.webp`, 1080x1350).
   Regra do time: **todos os participantes inteiros, sem nada apagado, e com os nomes visíveis**.
   **Sem bordas duras**: a arte sempre some suave nas bordas, mas o degradê nunca pode chegar em rosto ou nome.
   Celular: faixa y 250–1080 da arte (`height:calc(100vw*830/1080)`, `object-position:50% 48%`) — nome do Pyero
