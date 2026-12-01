@@ -57,8 +57,8 @@ Um `[ERRO] ...` significa que um trecho de busca não bate mais com o original: 
   Celular: faixa y 250–1080 da arte (`height:calc(100vw*830/1080)`, `object-position:50% 48%`) — nome do Pyero
   com respiro da barra verde; some bem suave depois dos nomes (máscara 80%→100%) e passa um pouco por trás da logo
   (`margin-bottom:-3.4rem`); logo + ONLINE numa linha; título com 22ch.
-  PC: arte com `width:47%` à direita do texto (não pode encostar no texto), borda suave de 6% na esquerda e
-  some embaixo antes do fim da seção (máscara 72%→88%),
+  PC: arte com `width:53%` (chega perto do texto), bordas suaves em degraus: esquerda 0→7,5% (o rosto do Max
+  começa em 8,3%) e embaixo 83%→100% (os nomes de baixo vão até 81% em telas largas),
   `object-position:50% 30%`. Para vencer o CSS original use `body .hero .x:not(#_)`.
 - Foto do Pyero na seção do mentor: `online/assets/pyero-palco-{420,640,880,1200}.webp`.
   Foto nova: converter para webp nesses 4 tamanhos (Pillow, qualidade ~78) e usar `srcset`.

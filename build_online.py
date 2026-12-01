@@ -199,13 +199,12 @@ rep("</head>", """<style id="logo-online">
   .logo-lockup--hero .logo-online:not(#_){margin:0;padding:.4rem .45rem .4rem .75rem;border-radius:4px;font-size:1rem;
     box-shadow:0 0 22px rgb(46 240 127 / .45)}
   body .hero .hero__inner:not(#_){padding-block:1.4rem 2.5rem}
-  /* KV dos palestrantes: arte mais estreita, à direita do texto, sem degradê lateral (ninguém apagado);
+  /* KV dos palestrantes: arte grande à direita, chegando perto do texto (ninguém apagado);
      corta um pouco em cima para os 7 rostos e nomes aparecerem */
-  body .hero .hero__media:not(#_){width:47%;
-    -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 6%),linear-gradient(180deg,#000 72%,transparent 88%);
-    -webkit-mask-composite:source-in;
-    mask-image:linear-gradient(90deg,transparent 0%,#000 6%),linear-gradient(180deg,#000 72%,transparent 88%);
-    mask-composite:intersect}
+  /* borda suave e em degraus; termina antes do rosto do Max (8,3% da largura) e dos nomes de baixo (até 81% da altura) */
+  body .hero .hero__media:not(#_){width:53%;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.3) 2.5%,rgba(0,0,0,.72) 5%,#000 7.5%),linear-gradient(180deg,#000 83%,rgba(0,0,0,.55) 90%,rgba(0,0,0,.18) 96%,transparent 100%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.3) 2.5%,rgba(0,0,0,.72) 5%,#000 7.5%),linear-gradient(180deg,#000 83%,rgba(0,0,0,.55) 90%,rgba(0,0,0,.18) 96%,transparent 100%);mask-composite:intersect}
   .hero__media:not(#_):after{background:none}
   body .hero .hero__img:not(#_){object-position:50% 30%}
   body .hero .hero__title:not(#_){max-width:21ch;font-size:clamp(2.3rem,1rem + 2.3vw,3.2rem)}
