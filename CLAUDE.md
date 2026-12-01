@@ -53,9 +53,11 @@ Um `[ERRO] ...` significa que um trecho de busca não bate mais com o original: 
   412x780, 1280x620, 1366x657, 1440x760 e 1920x940). Ao mexer no topo, meça de novo.
 - **KV do topo = arte dos 7 palestrantes** (`online/assets/kv-speakers-{480,760,1080}.webp`, 1080x1350).
   Regra do time: **todos os participantes inteiros, sem nada apagado, e com os nomes visíveis**.
-  Celular: arte inteira na faixa y 280–935 (`height:calc(100vw*655/1080)`, `object-position:50% 39%`), sem máscara,
-  sem degradê e sem a logo por cima; logo + ONLINE numa linha logo abaixo; título com 22ch.
-  PC: arte com `width:47%` à direita do texto (não pode encostar no texto), só uma borda suave de 6% na esquerda,
+  **Sem bordas duras**: a arte sempre some suave nas bordas, mas o degradê nunca pode chegar em rosto ou nome.
+  Celular: faixa y 280–1000 da arte (`height:calc(100vw*720/1080)`, `object-position:50% 44.4%`), some suave só
+  depois dos nomes (máscara 92%→100%); logo + ONLINE numa linha logo abaixo (sobe 1rem sobre a parte já apagada); título com 22ch.
+  PC: arte com `width:47%` à direita do texto (não pode encostar no texto), borda suave de 6% na esquerda e
+  some embaixo antes do fim da seção (máscara 72%→88%),
   `object-position:50% 30%`. Para vencer o CSS original use `body .hero .x:not(#_)`.
 - Foto do Pyero na seção do mentor: `online/assets/pyero-palco-{420,640,880,1200}.webp`.
   Foto nova: converter para webp nesses 4 tamanhos (Pillow, qualidade ~78) e usar `srcset`.

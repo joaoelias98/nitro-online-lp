@@ -180,9 +180,10 @@ rep("</head>", """<style id="logo-online">
   .logo-lockup--hero:not(#_) img{width:132px!important}
   .logo-lockup--hero .logo-online:not(#_){margin:0;font-size:.72rem;padding:.3rem .3rem .3rem .55rem;border-radius:3px}
   /* KV dos 7 palestrantes INTEIRO (todos os rostos e nomes, sem nada apagado nem por cima):
-     corta só o fundo vazio de cima e a plateia de baixo (faixa y 280–935 da arte de 1080x1350) */
-  body .hero .hero__media:not(#_){height:calc(100vw * 655 / 1080);margin-bottom:.2rem;-webkit-mask-image:none;mask-image:none}
-  body .hero .hero__img:not(#_){object-position:50% 39%}
+     corta o fundo vazio de cima; embaixo a arte some aos poucos logo depois dos nomes, sem borda dura (faixa y 280–1000) */
+  body .hero .hero__media:not(#_){height:calc(100vw * 720 / 1080);margin-bottom:-1rem;
+    -webkit-mask-image:linear-gradient(180deg,#000 92%,transparent 100%);mask-image:linear-gradient(180deg,#000 92%,transparent 100%)}
+  body .hero .hero__img:not(#_){object-position:50% 44.4%}
   .hero__media:not(#_):after{background:none}
   body .hero .hero__title:not(#_){font-size:clamp(1.38rem,.95rem + 2.6vw,1.9rem);max-width:22ch}
   body .hero .hero__lead:not(#_){margin-top:.5rem;font-size:.92rem;line-height:1.5;max-width:40ch}
@@ -201,9 +202,9 @@ rep("</head>", """<style id="logo-online">
   /* KV dos palestrantes: arte mais estreita, à direita do texto, sem degradê lateral (ninguém apagado);
      corta um pouco em cima para os 7 rostos e nomes aparecerem */
   body .hero .hero__media:not(#_){width:47%;
-    -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 6%),linear-gradient(180deg,#000 80%,transparent 100%);
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 6%),linear-gradient(180deg,#000 72%,transparent 88%);
     -webkit-mask-composite:source-in;
-    mask-image:linear-gradient(90deg,transparent 0%,#000 6%),linear-gradient(180deg,#000 80%,transparent 100%);
+    mask-image:linear-gradient(90deg,transparent 0%,#000 6%),linear-gradient(180deg,#000 72%,transparent 88%);
     mask-composite:intersect}
   .hero__media:not(#_):after{background:none}
   body .hero .hero__img:not(#_){object-position:50% 30%}
