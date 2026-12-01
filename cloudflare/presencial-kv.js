@@ -1,0 +1,69 @@
+// Worker "nitro-presencial-kv" — troca SÓ o KV do topo da LP presencial e deixa o botão na primeira dobra.
+// Rota no Cloudflare: lp.nitro10x.com.br/10x-lpv_dez26*  (zona nitro10x.com.br, modo de falha: "continuar")
+// A página continua vindo AO VIVO do projeto Pages dts6-nitro10x (preços, textos, ingressos: tudo igual ao original).
+// Se der qualquer erro, devolve a página original sem mudança.
+const KV = "https://lp.nitro10x.com.br/nitro-online/assets/kv-speakers-";
+const ALT = "Raquel Tavolazzi, Pyero Tavolazzi, João Kepler, Max Jefferson, Guto Galamba, Sérgio Hornung e Juliano Dutra";
+
+// CSS só do topo (.hero). Mesmo enquadramento da LP online: todos os rostos e nomes inteiros, bordas suaves.
+const CSS = `/*KV-INICIO*/
+.hero > .hb-lines{display:none}
+@media(max-width:999px){
+  body .hero .hero__media:not(#_){height:calc(100vw * 830 / 1080);margin-bottom:-3.4rem;
+    -webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 80%,transparent 100%)}
+  body .hero .hero__img:not(#_){object-position:50% 48%}
+  body .hero .hero__media:not(#_):after{background:none}
+  body .hero .hero__logo:not(#_){width:138px;margin:0 auto .5rem}
+  body .hero .hero__title:not(#_){font-size:clamp(1.38rem,.95rem + 2.6vw,1.9rem);max-width:22ch}
+  body .hero .hero__lead:not(#_){margin-top:.5rem;font-size:.92rem;line-height:1.5;max-width:40ch}
+  body .hero .hero__cta:not(#_){margin-top:.85rem}
+}
+@media(min-width:1000px){
+  body .hero .hero__inner:not(#_){padding-block:1.4rem 2.5rem}
+  body .hero .hero__logo:not(#_){width:210px;margin:0 0 1rem}
+  body .hero .hero__title:not(#_){max-width:21ch;font-size:clamp(2.3rem,1rem + 2.3vw,3.2rem)}
+  body .hero .hero__lead:not(#_){margin-top:1rem}
+  body .hero .hero__cta:not(#_){margin-top:1.4rem}
+  body .hero .hero__media:not(#_){width:53%;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.3) 2.5%,rgba(0,0,0,.72) 5%,#000 7.5%),linear-gradient(180deg,#000 83%,rgba(0,0,0,.55) 90%,rgba(0,0,0,.18) 96%,transparent 100%);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.3) 2.5%,rgba(0,0,0,.72) 5%,#000 7.5%),linear-gradient(180deg,#000 83%,rgba(0,0,0,.55) 90%,rgba(0,0,0,.18) 96%,transparent 100%);
+    mask-composite:intersect}
+  body .hero .hero__media:not(#_):after{background:none}
+  body .hero .hero__img:not(#_){object-position:50% 30%}
+}
+/*KV-FIM*/`;
+
+class TrocaKV {
+  element(img) {
+    img.setAttribute("src", KV + "1080.webp");
+    img.setAttribute("srcset", `${KV}480.webp 480w, ${KV}760.webp 760w, ${KV}1080.webp 1080w`);
+    img.setAttribute("alt", ALT);
+  }
+}
+class CssNoHead {
+  element(head) {
+    head.append(`<style id="kv-palestrantes">${CSS}</style>`, { html: true });
+  }
+}
+
+export default {
+  async fetch(request) {
+    // No endereço de teste (*.workers.dev) busca a página do domínio; na rota do domínio, segue direto para o original
+    const url = new URL(request.url);
+    const alvo = url.hostname.endsWith(".workers.dev")
+      ? new Request("https://lp.nitro10x.com.br" + url.pathname + url.search, request)
+      : request;
+    const original = await fetch(alvo);
+    try {
+      const tipo = original.headers.get("content-type") || "";
+      if (request.method !== "GET" || !original.ok || !tipo.includes("text/html")) return original;
+      return new HTMLRewriter()
+        .on("img.hero__img", new TrocaKV())
+        .on("head", new CssNoHead())
+        .transform(original);
+    } catch (e) {
+      return original;
+    }
+  },
+};
