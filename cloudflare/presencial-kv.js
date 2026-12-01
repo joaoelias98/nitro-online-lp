@@ -2,7 +2,7 @@
 // Rota no Cloudflare: lp.nitro10x.com.br/10x-lpv_dez26*  (zona nitro10x.com.br, modo de falha: "continuar")
 // A página continua vindo AO VIVO do projeto Pages dts6-nitro10x (preços, textos, ingressos: tudo igual ao original).
 // Se der qualquer erro, devolve a página original sem mudança.
-const KV = "https://lp.nitro10x.com.br/nitro-online/assets/kv-speakers-v4-";
+const KV = "https://lp.nitro10x.com.br/nitro-online/assets/kv-speakers-v5-";
 const ALT = "Raquel Tavolazzi, Pyero Tavolazzi, João Kepler, Max Jefferson, Guto Galamba, Sérgio Hornung e Juliano Dutra";
 
 // CSS só do topo (.hero). Mesmo enquadramento da LP online: todos os rostos e nomes inteiros, bordas suaves.

@@ -146,9 +146,9 @@ rep("</head>", """<style id="online">
 
 # ---------- KV do topo: arte com os 7 palestrantes (online/assets/kv-speakers-*.webp, 1080x1350) ----------
 rx(r'<img src="assets/hero-pyero[^"]*" srcset="[^"]*"',
-   '<img src="assets/kv-speakers-v4-1080.webp" srcset="assets/kv-speakers-v4-480.webp 480w, '
-   'assets/kv-speakers-v4-760.webp 760w, assets/kv-speakers-v4-1080.webp 1080w"')
-rx(r'(<img src="assets/kv-speakers-v4-1080\.webp"[^>]*?) alt (sizes=)', r'\1 \2')  # tira o alt vazio do original
+   '<img src="assets/kv-speakers-v5-1080.webp" srcset="assets/kv-speakers-v5-480.webp 480w, '
+   'assets/kv-speakers-v5-760.webp 760w, assets/kv-speakers-v5-1080.webp 1080w"')
+rx(r'(<img src="assets/kv-speakers-v5-1080\.webp"[^>]*?) alt (sizes=)', r'\1 \2')  # tira o alt vazio do original
 rep('loading="eager" fetchpriority="high" data-astro-cid-bbe6dxrz="true" decoding="async" width="1080" height="1350" class="hero__img">',
     'loading="eager" fetchpriority="high" data-astro-cid-bbe6dxrz="true" decoding="async" width="1080" height="1350" class="hero__img" '
     'alt="Raquel Tavolazzi, Pyero Tavolazzi, João Kepler, Max Jefferson, Guto Galamba, Sérgio Hornung e Juliano Dutra">')
