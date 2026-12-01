@@ -266,19 +266,21 @@ window.n10xDadosPixel = function(d){
   font-size:9.5cqi;letter-spacing:.38em;margin-right:-.38em;color:var(--on-green);background:var(--green);
   box-shadow:0 0 4cqi rgb(46 240 127 / .45)}
 .logo-lockup--hero{filter:drop-shadow(0 18px 40px rgb(0 0 0 / .6))}
-/* celular: ONLINE embaixo da logo, centralizado */
 /* Botão "Quero assistir ao vivo" na PRIMEIRA DOBRA: celular 375x667 e notebook 1366x657 (visível com a barra do navegador).
    "body .hero ... :not(#_)" é necessário para vencer as regras "body ...:not(#_)" do CSS original. */
-@media(max-width:999px){.logo-lockup--hero:not(#_){width:min(170px,46%);margin:0 auto .8rem;align-items:center}
-  .logo-lockup--hero .logo-online{margin-right:0;font-size:8.5cqi}
-  /* KV mais baixo: a logo sobe por cima da parte de baixo da foto */
-  body .hero .hero__media:not(#_){height:min(66vw,270px);margin-bottom:-5.75rem}
-  body .hero .hero__img:not(#_){object-position:50% 30%}
-  /* o degradê escuro do topo pegava os rostos: fica só uma faixa fina */
-  .hero__media:not(#_):after{background:linear-gradient(180deg,rgb(7 9 10 / .4) 0%,transparent 7%)}
-  body .hero .hero__title:not(#_){font-size:clamp(1.55rem,1rem + 3vw,2.1rem)}
-  body .hero .hero__lead:not(#_){margin-top:.65rem;font-size:.92rem;line-height:1.5;max-width:40ch}
-  body .hero .hero__cta:not(#_){margin-top:1rem}
+/* celular: logo + ONLINE na mesma linha, embaixo da arte */
+@media(max-width:999px){.logo-lockup--hero:not(#_){width:auto;container-type:normal;flex-direction:row;align-items:center;
+    justify-content:center;gap:.6rem;margin:0 auto .5rem}
+  .logo-lockup--hero:not(#_) img{width:132px!important}
+  .logo-lockup--hero .logo-online:not(#_){margin:0;font-size:.72rem;padding:.3rem .3rem .3rem .55rem;border-radius:3px}
+  /* KV dos 7 palestrantes INTEIRO (todos os rostos e nomes, sem nada apagado nem por cima):
+     corta só o fundo vazio de cima e a plateia de baixo (faixa y 280–935 da arte de 1080x1350) */
+  body .hero .hero__media:not(#_){height:calc(100vw * 655 / 1080);margin-bottom:.2rem;-webkit-mask-image:none;mask-image:none}
+  body .hero .hero__img:not(#_){object-position:50% 39%}
+  .hero__media:not(#_):after{background:none}
+  body .hero .hero__title:not(#_){font-size:clamp(1.38rem,.95rem + 2.6vw,1.9rem);max-width:22ch}
+  body .hero .hero__lead:not(#_){margin-top:.5rem;font-size:.92rem;line-height:1.5;max-width:40ch}
+  body .hero .hero__cta:not(#_){margin-top:.85rem}
   /* campo "Formato" embaixo do botão: "● Online" / "ao vivo" (sem quebrar o "ao vivo" no meio) */
   .hero__fields .fmt-sep{display:none}
   .hero__fields .fmt-live{display:block}}
@@ -290,6 +292,15 @@ window.n10xDadosPixel = function(d){
   .logo-lockup--hero .logo-online:not(#_){margin:0;padding:.4rem .45rem .4rem .75rem;border-radius:4px;font-size:1rem;
     box-shadow:0 0 22px rgb(46 240 127 / .45)}
   body .hero .hero__inner:not(#_){padding-block:1.4rem 2.5rem}
+  /* KV dos palestrantes: arte mais estreita, à direita do texto, sem degradê lateral (ninguém apagado);
+     corta um pouco em cima para os 7 rostos e nomes aparecerem */
+  body .hero .hero__media:not(#_){width:47%;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 6%),linear-gradient(180deg,#000 80%,transparent 100%);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent 0%,#000 6%),linear-gradient(180deg,#000 80%,transparent 100%);
+    mask-composite:intersect}
+  .hero__media:not(#_):after{background:none}
+  body .hero .hero__img:not(#_){object-position:50% 30%}
   body .hero .hero__title:not(#_){max-width:21ch;font-size:clamp(2.3rem,1rem + 2.3vw,3.2rem)}
   body .hero .hero__lead:not(#_){margin-top:1rem}
   body .hero .hero__cta:not(#_){margin-top:1.4rem}}
@@ -330,7 +341,7 @@ window.n10xDadosPixel = function(d){
   t = setInterval(tick, 1000);
 })();
 </script>
-<div class="hb-bar" role="note"><span class="hide-sm">12ª edição</span><i class="hide-sm"></i><span>03 — 05 de dezembro</span><span><span class="live-dot"></span>Ao vivo</span><i class="hide-sm"></i><span>Online</span><i class="hide-sm"></i><span class="hide-sm">Transmissão em tempo real</span></div>  <main> <section class="hero" id="topo" aria-labelledby="hero-title" data-astro-cid-bbe6dxrz><span class="hb-lines" aria-hidden="true"></span><span class="hb-x" aria-hidden="true" style="--w:640px;left:-180px;bottom:-60px"></span><span class="hb-dots" aria-hidden="true" style="--dx:20%;--dy:60%"></span> <div class="hero__media" aria-hidden="true" data-astro-cid-bbe6dxrz> <img src="assets/hero-pyero.Bw6_9AIw_Z839Pu.webp" srcset="assets/hero-pyero.Bw6_9AIw_ZlNY6B.webp 480w, assets/hero-pyero.Bw6_9AIw_mbi3k.webp 760w, assets/hero-pyero.Bw6_9AIw_Z839Pu.webp 1080w" alt sizes="(min-width: 1000px) 58vw, 100vw" loading="eager" fetchpriority="high" data-astro-cid-bbe6dxrz="true" decoding="async" width="1080" height="1350" class="hero__img"> </div> <div class="container hero__inner" data-astro-cid-bbe6dxrz> <div class="hero__copy" data-astro-cid-bbe6dxrz>  <div class="logo-lockup logo-lockup--hero"><img src="assets/logo-nitro10x.Dggp-CGY_Z45o4w.webp" srcset="assets/logo-nitro10x.Dggp-CGY_vYg4.webp 280w, assets/logo-nitro10x.Dggp-CGY_Z45o4w.webp 380w, assets/logo-nitro10x.Dggp-CGY_mVUj6.webp 760w" alt="Nitro 10X 12.0" sizes="(min-width: 700px) 380px, 70vw" loading="eager" data-astro-cid-bbe6dxrz="true" decoding="async" width="380" height="127" class="hero__logo"><span class="logo-online">Online</span></div> <h1 id="hero-title" class="display hero__title" data-astro-cid-bbe6dxrz>
+<div class="hb-bar" role="note"><span class="hide-sm">12ª edição</span><i class="hide-sm"></i><span>03 — 05 de dezembro</span><span><span class="live-dot"></span>Ao vivo</span><i class="hide-sm"></i><span>Online</span><i class="hide-sm"></i><span class="hide-sm">Transmissão em tempo real</span></div>  <main> <section class="hero" id="topo" aria-labelledby="hero-title" data-astro-cid-bbe6dxrz><span class="hb-lines" aria-hidden="true"></span><span class="hb-x" aria-hidden="true" style="--w:640px;left:-180px;bottom:-60px"></span><span class="hb-dots" aria-hidden="true" style="--dx:20%;--dy:60%"></span> <div class="hero__media" aria-hidden="true" data-astro-cid-bbe6dxrz> <img src="assets/kv-speakers-1080.webp" srcset="assets/kv-speakers-480.webp 480w, assets/kv-speakers-760.webp 760w, assets/kv-speakers-1080.webp 1080w" sizes="(min-width: 1000px) 58vw, 100vw" loading="eager" fetchpriority="high" data-astro-cid-bbe6dxrz="true" decoding="async" width="1080" height="1350" class="hero__img" alt="Raquel Tavolazzi, Pyero Tavolazzi, João Kepler, Max Jefferson, Guto Galamba, Sérgio Hornung e Juliano Dutra"> </div> <div class="container hero__inner" data-astro-cid-bbe6dxrz> <div class="hero__copy" data-astro-cid-bbe6dxrz>  <div class="logo-lockup logo-lockup--hero"><img src="assets/logo-nitro10x.Dggp-CGY_Z45o4w.webp" srcset="assets/logo-nitro10x.Dggp-CGY_vYg4.webp 280w, assets/logo-nitro10x.Dggp-CGY_Z45o4w.webp 380w, assets/logo-nitro10x.Dggp-CGY_mVUj6.webp 760w" alt="Nitro 10X 12.0" sizes="(min-width: 700px) 380px, 70vw" loading="eager" data-astro-cid-bbe6dxrz="true" decoding="async" width="380" height="127" class="hero__logo"><span class="logo-online">Online</span></div> <h1 id="hero-title" class="display hero__title" data-astro-cid-bbe6dxrz>
 Nos próximos 4 anos, <span class="hl" data-astro-cid-bbe6dxrz>enriqueça sua empresa e família</span>, antecipe desafios
         e cresça com estratégia.
 </h1> <p class="hero__lead" data-astro-cid-bbe6dxrz>

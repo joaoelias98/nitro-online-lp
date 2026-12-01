@@ -51,9 +51,12 @@ Um `[ERRO] ...` significa que um trecho de busca não bate mais com o original: 
 - Na barra verde do topo a bolinha é escura (senão some no fundo verde).
 - **Botão "Quero assistir ao vivo" sempre na primeira dobra** (testado em 360x640, 375x667, 390x664,
   412x780, 1280x620, 1366x657, 1440x760 e 1920x940). Ao mexer no topo, meça de novo.
-- Celular: KV do topo mais baixo (`height:min(66vw,270px)`, `object-position:50% 30%`) com a logo subindo
-  por cima da foto; degradê escuro do topo reduzido para não sombrear os rostos. As linhas decorativas
-  `.hb-lines` ficam escondidas no hero. Para vencer o CSS original aqui use `body .hero .x:not(#_)`.
+- **KV do topo = arte dos 7 palestrantes** (`online/assets/kv-speakers-{480,760,1080}.webp`, 1080x1350).
+  Regra do time: **todos os participantes inteiros, sem nada apagado, e com os nomes visíveis**.
+  Celular: arte inteira na faixa y 280–935 (`height:calc(100vw*655/1080)`, `object-position:50% 39%`), sem máscara,
+  sem degradê e sem a logo por cima; logo + ONLINE numa linha logo abaixo; título com 22ch.
+  PC: arte com `width:47%` à direita do texto (não pode encostar no texto), só uma borda suave de 6% na esquerda,
+  `object-position:50% 30%`. Para vencer o CSS original use `body .hero .x:not(#_)`.
 - Foto do Pyero na seção do mentor: `online/assets/pyero-palco-{420,640,880,1200}.webp`.
   Foto nova: converter para webp nesses 4 tamanhos (Pillow, qualidade ~78) e usar `srcset`.
 - O lead vai para o mesmo webhook do n8n com `ingresso: "Online ao vivo"`.

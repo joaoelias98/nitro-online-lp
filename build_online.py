@@ -144,6 +144,15 @@ rep("</head>", """<style id="online">
 </style>
 </head>""", 1)
 
+# ---------- KV do topo: arte com os 7 palestrantes (online/assets/kv-speakers-*.webp, 1080x1350) ----------
+rx(r'<img src="assets/hero-pyero[^"]*" srcset="[^"]*"',
+   '<img src="assets/kv-speakers-1080.webp" srcset="assets/kv-speakers-480.webp 480w, '
+   'assets/kv-speakers-760.webp 760w, assets/kv-speakers-1080.webp 1080w"')
+rx(r'(<img src="assets/kv-speakers-1080\.webp"[^>]*?) alt (sizes=)', r'\1 \2')  # tira o alt vazio do original
+rep('loading="eager" fetchpriority="high" data-astro-cid-bbe6dxrz="true" decoding="async" width="1080" height="1350" class="hero__img">',
+    'loading="eager" fetchpriority="high" data-astro-cid-bbe6dxrz="true" decoding="async" width="1080" height="1350" class="hero__img" '
+    'alt="Raquel Tavolazzi, Pyero Tavolazzi, João Kepler, Max Jefferson, Guto Galamba, Sérgio Hornung e Juliano Dutra">')
+
 # ---------- foto do Pyero (seção "o mentor") — versões otimizadas em online/assets/pyero-palco-*.webp ----------
 rx(r'<img src="assets/pyero\.[^"]*" srcset="[^"]*"',
    '<img src="assets/pyero-palco-880.webp" srcset="assets/pyero-palco-420.webp 420w, assets/pyero-palco-640.webp 640w, '
@@ -163,19 +172,21 @@ rep("</head>", """<style id="logo-online">
   font-size:9.5cqi;letter-spacing:.38em;margin-right:-.38em;color:var(--on-green);background:var(--green);
   box-shadow:0 0 4cqi rgb(46 240 127 / .45)}
 .logo-lockup--hero{filter:drop-shadow(0 18px 40px rgb(0 0 0 / .6))}
-/* celular: ONLINE embaixo da logo, centralizado */
 /* Botão "Quero assistir ao vivo" na PRIMEIRA DOBRA: celular 375x667 e notebook 1366x657 (visível com a barra do navegador).
    "body .hero ... :not(#_)" é necessário para vencer as regras "body ...:not(#_)" do CSS original. */
-@media(max-width:999px){.logo-lockup--hero:not(#_){width:min(170px,46%);margin:0 auto .8rem;align-items:center}
-  .logo-lockup--hero .logo-online{margin-right:0;font-size:8.5cqi}
-  /* KV mais baixo: a logo sobe por cima da parte de baixo da foto */
-  body .hero .hero__media:not(#_){height:min(66vw,270px);margin-bottom:-5.75rem}
-  body .hero .hero__img:not(#_){object-position:50% 30%}
-  /* o degradê escuro do topo pegava os rostos: fica só uma faixa fina */
-  .hero__media:not(#_):after{background:linear-gradient(180deg,rgb(7 9 10 / .4) 0%,transparent 7%)}
-  body .hero .hero__title:not(#_){font-size:clamp(1.55rem,1rem + 3vw,2.1rem)}
-  body .hero .hero__lead:not(#_){margin-top:.65rem;font-size:.92rem;line-height:1.5;max-width:40ch}
-  body .hero .hero__cta:not(#_){margin-top:1rem}
+/* celular: logo + ONLINE na mesma linha, embaixo da arte */
+@media(max-width:999px){.logo-lockup--hero:not(#_){width:auto;container-type:normal;flex-direction:row;align-items:center;
+    justify-content:center;gap:.6rem;margin:0 auto .5rem}
+  .logo-lockup--hero:not(#_) img{width:132px!important}
+  .logo-lockup--hero .logo-online:not(#_){margin:0;font-size:.72rem;padding:.3rem .3rem .3rem .55rem;border-radius:3px}
+  /* KV dos 7 palestrantes INTEIRO (todos os rostos e nomes, sem nada apagado nem por cima):
+     corta só o fundo vazio de cima e a plateia de baixo (faixa y 280–935 da arte de 1080x1350) */
+  body .hero .hero__media:not(#_){height:calc(100vw * 655 / 1080);margin-bottom:.2rem;-webkit-mask-image:none;mask-image:none}
+  body .hero .hero__img:not(#_){object-position:50% 39%}
+  .hero__media:not(#_):after{background:none}
+  body .hero .hero__title:not(#_){font-size:clamp(1.38rem,.95rem + 2.6vw,1.9rem);max-width:22ch}
+  body .hero .hero__lead:not(#_){margin-top:.5rem;font-size:.92rem;line-height:1.5;max-width:40ch}
+  body .hero .hero__cta:not(#_){margin-top:.85rem}
   /* campo "Formato" embaixo do botão: "● Online" / "ao vivo" (sem quebrar o "ao vivo" no meio) */
   .hero__fields .fmt-sep{display:none}
   .hero__fields .fmt-live{display:block}}
@@ -187,6 +198,15 @@ rep("</head>", """<style id="logo-online">
   .logo-lockup--hero .logo-online:not(#_){margin:0;padding:.4rem .45rem .4rem .75rem;border-radius:4px;font-size:1rem;
     box-shadow:0 0 22px rgb(46 240 127 / .45)}
   body .hero .hero__inner:not(#_){padding-block:1.4rem 2.5rem}
+  /* KV dos palestrantes: arte mais estreita, à direita do texto, sem degradê lateral (ninguém apagado);
+     corta um pouco em cima para os 7 rostos e nomes aparecerem */
+  body .hero .hero__media:not(#_){width:47%;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 6%),linear-gradient(180deg,#000 80%,transparent 100%);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent 0%,#000 6%),linear-gradient(180deg,#000 80%,transparent 100%);
+    mask-composite:intersect}
+  .hero__media:not(#_):after{background:none}
+  body .hero .hero__img:not(#_){object-position:50% 30%}
   body .hero .hero__title:not(#_){max-width:21ch;font-size:clamp(2.3rem,1rem + 2.3vw,3.2rem)}
   body .hero .hero__lead:not(#_){margin-top:1rem}
   body .hero .hero__cta:not(#_){margin-top:1.4rem}}
