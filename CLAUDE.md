@@ -56,14 +56,15 @@ Um `[ERRO] ...` significa que um trecho de busca não bate mais com o original: 
 - Na barra verde do topo a bolinha é escura (senão some no fundo verde).
 - **Botão "Quero assistir ao vivo" sempre na primeira dobra** (testado em 360x640, 375x667, 390x664,
   412x780, 1280x620, 1366x657, 1440x760 e 1920x940). Ao mexer no topo, meça de novo.
-- **KV do topo = arte dos 7 palestrantes** (`online/assets/kv-speakers-v2-{480,760,1080}.webp`, 1080x1350).
-  Regra do time: **todos os participantes inteiros, sem nada apagado, e com os nomes visíveis**.
+- **KV do topo = arte dos 7 palestrantes** (`online/assets/kv-speakers-v3-{480,760,1080}.webp`, 1080x1350).
+  Regra do time: **todos os participantes inteiros, sem nada apagado, e com os nomes visíveis** (inclui os 2 "EM BREVE").
+  Arte nova: a versão 1080 é o arquivo original do time, **sem recomprimir**; 760/480 com qualidade 92; nome novo (v4...) para não pegar cache.
   **Sem bordas duras**: a arte sempre some suave nas bordas, mas o degradê nunca pode chegar em rosto ou nome.
   Celular: faixa y 250–1080 da arte (`height:calc(100vw*830/1080)`, `object-position:50% 48%`) — nome do Pyero
-  com respiro da barra verde; some bem suave depois dos nomes (máscara 80%→100%) e passa um pouco por trás da logo
+  com respiro da barra verde; some bem suave depois dos nomes (máscara 86%→100%; os nomes vão até 84,3%) e passa um pouco por trás da logo
   (`margin-bottom:-3.4rem`); logo + ONLINE numa linha; título com 22ch.
-  PC: arte com `width:53%` (chega perto do texto), bordas suaves em degraus: esquerda 0→7,5% (o rosto do Max
-  começa em 8,3%) e embaixo 83%→100% (os nomes de baixo vão até 81% em telas largas),
+  PC: arte com `width:53%` (chega perto do texto), bordas suaves em degraus: esquerda 0→5% (o "EM BREVE" da
+  esquerda começa em 5,8%) e embaixo 85,5%→100% (os nomes de baixo vão até 83,7% em telas largas),
   `object-position:50% 30%`. Para vencer o CSS original use `body .hero .x:not(#_)`.
 - Foto do Pyero na seção do mentor: `online/assets/pyero-palco-{420,640,880,1200}.webp`.
   Foto nova: converter para webp nesses 4 tamanhos (Pillow, qualidade ~78) e usar `srcset`.

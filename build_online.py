@@ -146,9 +146,9 @@ rep("</head>", """<style id="online">
 
 # ---------- KV do topo: arte com os 7 palestrantes (online/assets/kv-speakers-*.webp, 1080x1350) ----------
 rx(r'<img src="assets/hero-pyero[^"]*" srcset="[^"]*"',
-   '<img src="assets/kv-speakers-v2-1080.webp" srcset="assets/kv-speakers-v2-480.webp 480w, '
-   'assets/kv-speakers-v2-760.webp 760w, assets/kv-speakers-v2-1080.webp 1080w"')
-rx(r'(<img src="assets/kv-speakers-v2-1080\.webp"[^>]*?) alt (sizes=)', r'\1 \2')  # tira o alt vazio do original
+   '<img src="assets/kv-speakers-v3-1080.webp" srcset="assets/kv-speakers-v3-480.webp 480w, '
+   'assets/kv-speakers-v3-760.webp 760w, assets/kv-speakers-v3-1080.webp 1080w"')
+rx(r'(<img src="assets/kv-speakers-v3-1080\.webp"[^>]*?) alt (sizes=)', r'\1 \2')  # tira o alt vazio do original
 rep('loading="eager" fetchpriority="high" data-astro-cid-bbe6dxrz="true" decoding="async" width="1080" height="1350" class="hero__img">',
     'loading="eager" fetchpriority="high" data-astro-cid-bbe6dxrz="true" decoding="async" width="1080" height="1350" class="hero__img" '
     'alt="Raquel Tavolazzi, Pyero Tavolazzi, João Kepler, Max Jefferson, Guto Galamba, Sérgio Hornung e Juliano Dutra">')
@@ -182,7 +182,7 @@ rep("</head>", """<style id="logo-online">
   /* KV dos 7 palestrantes INTEIRO (todos os rostos e nomes, sem nada apagado nem por cima):
      faixa y 250–1080: o nome do Pyero com respiro da barra; embaixo some bem suave e passa um pouco por trás da logo */
   body .hero .hero__media:not(#_){height:calc(100vw * 830 / 1080);margin-bottom:-3.4rem;
-    -webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 80%,transparent 100%)}
+    -webkit-mask-image:linear-gradient(180deg,#000 86%,rgba(0,0,0,.5) 93%,transparent 100%);mask-image:linear-gradient(180deg,#000 86%,rgba(0,0,0,.5) 93%,transparent 100%)}
   body .hero .hero__img:not(#_){object-position:50% 48%}
   .hero__media:not(#_):after{background:none}
   body .hero .hero__title:not(#_){font-size:clamp(1.38rem,.95rem + 2.6vw,1.9rem);max-width:22ch}
@@ -201,10 +201,10 @@ rep("</head>", """<style id="logo-online">
   body .hero .hero__inner:not(#_){padding-block:1.4rem 2.5rem}
   /* KV dos palestrantes: arte grande à direita, chegando perto do texto (ninguém apagado);
      corta um pouco em cima para os 7 rostos e nomes aparecerem */
-  /* borda suave e em degraus; termina antes do rosto do Max (8,3% da largura) e dos nomes de baixo (até 81% da altura) */
+  /* borda suave e em degraus; termina antes do "EM BREVE" da esquerda (5,8% da largura) e dos nomes de baixo (até 83,7% da altura) */
   body .hero .hero__media:not(#_){width:53%;
-    -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.3) 2.5%,rgba(0,0,0,.72) 5%,#000 7.5%),linear-gradient(180deg,#000 83%,rgba(0,0,0,.55) 90%,rgba(0,0,0,.18) 96%,transparent 100%);-webkit-mask-composite:source-in;
-    mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.3) 2.5%,rgba(0,0,0,.72) 5%,#000 7.5%),linear-gradient(180deg,#000 83%,rgba(0,0,0,.55) 90%,rgba(0,0,0,.18) 96%,transparent 100%);mask-composite:intersect}
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 1.6%,rgba(0,0,0,.75) 3.3%,#000 5%),linear-gradient(180deg,#000 85.5%,rgba(0,0,0,.55) 92%,rgba(0,0,0,.18) 97%,transparent 100%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 1.6%,rgba(0,0,0,.75) 3.3%,#000 5%),linear-gradient(180deg,#000 85.5%,rgba(0,0,0,.55) 92%,rgba(0,0,0,.18) 97%,transparent 100%);mask-composite:intersect}
   .hero__media:not(#_):after{background:none}
   body .hero .hero__img:not(#_){object-position:50% 30%}
   body .hero .hero__title:not(#_){max-width:21ch;font-size:clamp(2.3rem,1rem + 2.3vw,3.2rem)}

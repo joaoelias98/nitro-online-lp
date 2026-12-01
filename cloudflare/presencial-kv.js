@@ -2,7 +2,7 @@
 // Rota no Cloudflare: lp.nitro10x.com.br/10x-lpv_dez26*  (zona nitro10x.com.br, modo de falha: "continuar")
 // A página continua vindo AO VIVO do projeto Pages dts6-nitro10x (preços, textos, ingressos: tudo igual ao original).
 // Se der qualquer erro, devolve a página original sem mudança.
-const KV = "https://lp.nitro10x.com.br/nitro-online/assets/kv-speakers-v2-";
+const KV = "https://lp.nitro10x.com.br/nitro-online/assets/kv-speakers-v3-";
 const ALT = "Raquel Tavolazzi, Pyero Tavolazzi, João Kepler, Max Jefferson, Guto Galamba, Sérgio Hornung e Juliano Dutra";
 
 // CSS só do topo (.hero). Mesmo enquadramento da LP online: todos os rostos e nomes inteiros, bordas suaves.
@@ -10,7 +10,7 @@ const CSS = `/*KV-INICIO*/
 .hero > .hb-lines{display:none}
 @media(max-width:999px){
   body .hero .hero__media:not(#_){height:calc(100vw * 830 / 1080);margin-bottom:-3.4rem;
-    -webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 80%,transparent 100%)}
+    -webkit-mask-image:linear-gradient(180deg,#000 86%,rgba(0,0,0,.5) 93%,transparent 100%);mask-image:linear-gradient(180deg,#000 86%,rgba(0,0,0,.5) 93%,transparent 100%)}
   body .hero .hero__img:not(#_){object-position:50% 48%}
   body .hero .hero__media:not(#_):after{background:none}
   body .hero .hero__logo:not(#_){width:138px;margin:0 auto .5rem}
@@ -25,9 +25,9 @@ const CSS = `/*KV-INICIO*/
   body .hero .hero__lead:not(#_){margin-top:1rem}
   body .hero .hero__cta:not(#_){margin-top:1.4rem}
   body .hero .hero__media:not(#_){width:53%;
-    -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.3) 2.5%,rgba(0,0,0,.72) 5%,#000 7.5%),linear-gradient(180deg,#000 83%,rgba(0,0,0,.55) 90%,rgba(0,0,0,.18) 96%,transparent 100%);
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 1.6%,rgba(0,0,0,.75) 3.3%,#000 5%),linear-gradient(180deg,#000 85.5%,rgba(0,0,0,.55) 92%,rgba(0,0,0,.18) 97%,transparent 100%);
     -webkit-mask-composite:source-in;
-    mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.3) 2.5%,rgba(0,0,0,.72) 5%,#000 7.5%),linear-gradient(180deg,#000 83%,rgba(0,0,0,.55) 90%,rgba(0,0,0,.18) 96%,transparent 100%);
+    mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 1.6%,rgba(0,0,0,.75) 3.3%,#000 5%),linear-gradient(180deg,#000 85.5%,rgba(0,0,0,.55) 92%,rgba(0,0,0,.18) 97%,transparent 100%);
     mask-composite:intersect}
   body .hero .hero__media:not(#_):after{background:none}
   body .hero .hero__img:not(#_){object-position:50% 30%}
