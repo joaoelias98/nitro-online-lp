@@ -144,14 +144,14 @@ rep("</head>", """<style id="online">
 </style>
 </head>""", 1)
 
-# ---------- KV do topo: arte com os 7 palestrantes (online/assets/kv-speakers-*.webp, 1080x1350) ----------
+# ---------- KV do topo: arte com os 8 palestrantes (online/assets/kv-speakers-*.webp, 1080x1350) ----------
 rx(r'<img src="assets/hero-pyero[^"]*" srcset="[^"]*"',
-   '<img src="assets/kv-speakers-v6-1080.webp" srcset="assets/kv-speakers-v6-480.webp 480w, '
-   'assets/kv-speakers-v6-760.webp 760w, assets/kv-speakers-v6-1080.webp 1080w"')
-rx(r'(<img src="assets/kv-speakers-v6-1080\.webp"[^>]*?) alt (sizes=)', r'\1 \2')  # tira o alt vazio do original
+   '<img src="assets/kv-speakers-v7-1080.webp" srcset="assets/kv-speakers-v7-480.webp 480w, '
+   'assets/kv-speakers-v7-760.webp 760w, assets/kv-speakers-v7-1080.webp 1080w"')
+rx(r'(<img src="assets/kv-speakers-v7-1080\.webp"[^>]*?) alt (sizes=)', r'\1 \2')  # tira o alt vazio do original
 rep('loading="eager" fetchpriority="high" data-astro-cid-bbe6dxrz="true" decoding="async" width="1080" height="1350" class="hero__img">',
     'loading="eager" fetchpriority="high" data-astro-cid-bbe6dxrz="true" decoding="async" width="1080" height="1350" class="hero__img" '
-    'alt="Raquel Tavolazzi, Pyero Tavolazzi, João Kepler, Max Jefferson, Guto Galamba, Sérgio Hornung e Juliano Dutra">')
+    'alt="Juliano Dutra, Pablo Marçal, João Kepler, Max Jefferson, Sérgio Hornung, Raquel Tavolazzi, Pyero Tavolazzi e Guto Galamba">')
 
 # ---------- foto do Pyero (seção "o mentor") — versões otimizadas em online/assets/pyero-palco-*.webp ----------
 rx(r'<img src="assets/pyero\.[^"]*" srcset="[^"]*"',
@@ -179,15 +179,16 @@ rep("</head>", """<style id="logo-online">
     justify-content:center;gap:.6rem;margin:0 auto .5rem}
   .logo-lockup--hero:not(#_) img{width:132px!important}
   .logo-lockup--hero .logo-online:not(#_){margin:0;font-size:.72rem;padding:.3rem .3rem .3rem .55rem;border-radius:3px}
-  /* KV dos 7 palestrantes INTEIRO (todos os rostos e nomes, sem nada apagado nem por cima):
-     faixa y 250–1080: o nome do Pyero com respiro da barra; embaixo some bem suave e passa um pouco por trás da logo */
-  body .hero .hero__media:not(#_){height:calc(100vw * 830 / 1080);margin-bottom:-3.4rem;
-    -webkit-mask-image:linear-gradient(180deg,#000 86%,rgba(0,0,0,.5) 93%,transparent 100%);mask-image:linear-gradient(180deg,#000 86%,rgba(0,0,0,.5) 93%,transparent 100%)}
-  body .hero .hero__img:not(#_){object-position:50% 48%}
+  /* KV dos 8 palestrantes INTEIRO (todos os rostos e nomes, sem nada apagado nem por cima):
+     faixa y 240–1140: nomes de cima com respiro da barra; os de baixo terminam antes da logo e a arte some suave por trás dela */
+  body .hero .hero__media:not(#_){height:calc(100vw * 900 / 1080);margin-bottom:-3.4rem;
+    -webkit-mask-image:linear-gradient(180deg,#000 82%,rgba(0,0,0,.5) 91%,transparent 100%);mask-image:linear-gradient(180deg,#000 82%,rgba(0,0,0,.5) 91%,transparent 100%)}
+  body .hero .hero__img:not(#_){object-position:50% 53.3%}
   .hero__media:not(#_):after{background:none}
   body .hero .hero__title:not(#_){font-size:clamp(1.38rem,.95rem + 2.6vw,1.9rem);max-width:22ch}
-  body .hero .hero__lead:not(#_){margin-top:.5rem;font-size:.92rem;line-height:1.5;max-width:40ch}
-  body .hero .hero__cta:not(#_){margin-top:.85rem}
+  @media(max-width:370px){body .hero .hero__title:not(#_){font-size:1.4rem}}
+  body .hero .hero__lead:not(#_){margin-top:.35rem;font-size:.88rem;line-height:1.5;max-width:40ch}
+  body .hero .hero__cta:not(#_){margin-top:.7rem}
   /* campo "Formato" embaixo do botão: "● Online" / "ao vivo" (sem quebrar o "ao vivo" no meio) */
   .hero__fields .fmt-sep{display:none}
   .hero__fields .fmt-live{display:block}}

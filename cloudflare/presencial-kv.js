@@ -2,21 +2,22 @@
 // Rota no Cloudflare: lp.nitro10x.com.br/10x-lpv_dez26*  (zona nitro10x.com.br, modo de falha: "continuar")
 // A página continua vindo AO VIVO do projeto Pages dts6-nitro10x (preços, textos, ingressos: tudo igual ao original).
 // Se der qualquer erro, devolve a página original sem mudança.
-const KV = "https://lp.nitro10x.com.br/nitro-online/assets/kv-speakers-v6-";
-const ALT = "Raquel Tavolazzi, Pyero Tavolazzi, João Kepler, Max Jefferson, Guto Galamba, Sérgio Hornung e Juliano Dutra";
+const KV = "https://lp.nitro10x.com.br/nitro-online/assets/kv-speakers-v7-";
+const ALT = "Juliano Dutra, Pablo Marçal, João Kepler, Max Jefferson, Sérgio Hornung, Raquel Tavolazzi, Pyero Tavolazzi e Guto Galamba";
 
 // CSS só do topo (.hero). Mesmo enquadramento da LP online: todos os rostos e nomes inteiros, bordas suaves.
 const CSS = `/*KV-INICIO*/
 .hero > .hb-lines{display:none}
 @media(max-width:999px){
-  body .hero .hero__media:not(#_){height:calc(100vw * 830 / 1080);margin-bottom:-3.4rem;
-    -webkit-mask-image:linear-gradient(180deg,#000 86%,rgba(0,0,0,.5) 93%,transparent 100%);mask-image:linear-gradient(180deg,#000 86%,rgba(0,0,0,.5) 93%,transparent 100%)}
-  body .hero .hero__img:not(#_){object-position:50% 48%}
+  body .hero .hero__media:not(#_){height:calc(100vw * 900 / 1080);margin-bottom:-3.4rem;
+    -webkit-mask-image:linear-gradient(180deg,#000 82%,rgba(0,0,0,.5) 91%,transparent 100%);mask-image:linear-gradient(180deg,#000 82%,rgba(0,0,0,.5) 91%,transparent 100%)}
+  body .hero .hero__img:not(#_){object-position:50% 53.3%}
   body .hero .hero__media:not(#_):after{background:none}
   body .hero .hero__logo:not(#_){width:138px;margin:0 auto .5rem}
   body .hero .hero__title:not(#_){font-size:clamp(1.38rem,.95rem + 2.6vw,1.9rem);max-width:22ch}
-  body .hero .hero__lead:not(#_){margin-top:.5rem;font-size:.92rem;line-height:1.5;max-width:40ch}
-  body .hero .hero__cta:not(#_){margin-top:.85rem}
+  @media(max-width:370px){body .hero .hero__title:not(#_){font-size:1.4rem}}
+  body .hero .hero__lead:not(#_){margin-top:.35rem;font-size:.88rem;line-height:1.5;max-width:40ch}
+  body .hero .hero__cta:not(#_){margin-top:.7rem}
 }
 @media(min-width:1000px){
   body .hero .hero__inner:not(#_){padding-block:1.4rem 2.5rem}
