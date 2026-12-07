@@ -18,8 +18,13 @@
   *,*:before,*:after{box-sizing:border-box}
   html,body{margin:0;height:100%}
   body{background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
-    display:flex;flex-direction:column;min-height:100vh;
-    background-image:radial-gradient(ellipse 70% 50% at 50% 0%,rgb(46 240 127 / .14),transparent 70%)}
+    display:flex;flex-direction:column;min-height:100vh;position:relative;isolation:isolate}
+  /* foto da plateia do evento ao fundo + overlay escuro por cima (o texto fica sempre legível) */
+  body:before,body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none}
+  body:before{background:url("../assets/crowd.Dxv0P-YB_Z1FcOQG.webp") center 35%/cover no-repeat;filter:saturate(1.1)}
+  body:after{background:
+    radial-gradient(ellipse 70% 50% at 50% 0%,rgb(46 240 127 / .16),transparent 70%),
+    linear-gradient(180deg,rgb(7 9 10 / .72) 0%,rgb(7 9 10 / .86) 45%,rgb(7 9 10 / .97) 100%)}
   .topbar{background:var(--green);color:var(--on-green);text-align:center;font:600 .78rem/1 "Space Grotesk",sans-serif;
     letter-spacing:.14em;text-transform:uppercase;padding:.8rem 1rem}
   main{flex:1;display:flex;align-items:center;justify-content:center;padding:3rem 1rem}
