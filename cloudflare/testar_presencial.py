@@ -7,11 +7,15 @@ js = (ROOT / "cloudflare" / "presencial-kv.js").read_text(encoding="utf-8")
 css = re.search(r"/\*KV-INICIO\*/.*?/\*KV-FIM\*/", js, re.S).group(0)
 kv = re.search(r'const KV = "([^"]+)"', js).group(1)
 alt = re.search(r'const ALT = "([^"]+)"', js).group(1)
+r_checkout = re.search(r'const REDIRECT_CHECKOUT = "([^"]+)"', js).group(1)
+r_obrigado = re.search(r'const REDIRECT_OBRIGADO = "([^"]+)"', js).group(1)
 
 req = urllib.request.Request("https://lp.nitro10x.com.br/10x-lpv_dez26", headers={"User-Agent": "Mozilla/5.0"})
 html = urllib.request.urlopen(req).read().decode("utf-8")
 
 # mesmas trocas do Worker
+assert html.count(r_checkout) == 1, html.count(r_checkout)
+html = html.replace(r_checkout, r_obrigado)
 def troca_img(m):
     tag = m.group(0)
     tag = re.sub(r'\ssrc="[^"]*"', f' src="{kv}1080.webp"', tag, count=1)

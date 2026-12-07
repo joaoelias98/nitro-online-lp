@@ -1,8 +1,13 @@
-// Worker "nitro-presencial-kv" — troca SÓ o KV do topo da LP presencial e deixa o botão na primeira dobra.
+// Worker "nitro-presencial-kv" — troca SÓ o KV do topo da LP presencial, deixa o botão na primeira dobra
+// e, depois do formulário, leva para a página de obrigado (em vez do checkout).
 // Rota no Cloudflare: lp.nitro10x.com.br/10x-lpv_dez26*  (zona nitro10x.com.br, modo de falha: "continuar")
 // A página continua vindo AO VIVO do projeto Pages dts6-nitro10x (preços, textos, ingressos: tudo igual ao original).
 // Se der qualquer erro, devolve a página original sem mudança.
 const KV = "https://lp.nitro10x.com.br/nitro-online/assets/kv-speakers-v7-";
+// Depois de enviar o formulário (o lead, o pixel e as UTMs continuam iguais), vai para o obrigado em vez do checkout.
+// Se a linha não existir mais na página, nada muda (continua indo para o checkout).
+const REDIRECT_CHECKOUT = "window.location.href = url.toString();";
+const REDIRECT_OBRIGADO = "window.location.href = 'https://lp.nitro10x.com.br/nitro-online/obrigado-presencial/' + location.search;";
 const ALT = "Juliano Dutra, Pablo Marçal, João Kepler, Max Jefferson, Sérgio Hornung, Raquel Tavolazzi, Pyero Tavolazzi e Guto Galamba";
 
 // CSS só do topo (.hero). Mesmo enquadramento da LP online: todos os rostos e nomes inteiros, bordas suaves.
@@ -59,10 +64,14 @@ export default {
     try {
       const tipo = original.headers.get("content-type") || "";
       if (request.method !== "GET" || !original.ok || !tipo.includes("text/html")) return original;
+      const html = (await original.clone().text()).replace(REDIRECT_CHECKOUT, REDIRECT_OBRIGADO);
+      const headers = new Headers(original.headers);
+      headers.delete("content-length");
+      headers.delete("content-encoding");
       return new HTMLRewriter()
         .on("img.hero__img", new TrocaKV())
         .on("head", new CssNoHead())
-        .transform(original);
+        .transform(new Response(html, { status: original.status, headers }));
     } catch (e) {
       return original;
     }
