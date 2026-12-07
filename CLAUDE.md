@@ -16,10 +16,10 @@ responda em português, explique o que mudou em linguagem simples e mostre o res
   modo de falha "continuar") troca **só o KV do topo** e ajusta o topo para o botão ficar na primeira dobra.
   A página continua vindo ao vivo do projeto `dts6-nitro10x` (preços, textos e ingressos são os de lá).
   Código: `cloudflare/presencial-kv.js`; prévia local: `python -X utf8 cloudflare/testar_presencial.py`.
-  **Formulário da presencial → página de obrigado** (pedido de 07/12): o Worker troca a linha que ia para o checkout
-  (`window.location.href = url.toString();`) por `/nitro-online/obrigado-presencial/` + UTMs. Webhook, pixel e UTMs iguais.
-  A página fica em `online/obrigado-presencial/index.html` (feita à mão, não é gerada pelo script).
   **Não mexer em mais nada da presencial.** Para desfazer: apagar a rota desse Worker no Cloudflare.
+  O formulário da presencial leva para a página de obrigado `lp.nitro10x.com.br/10x-lpv-dez26-obrigado/` (desde 07/12).
+  Isso foi feito no repositório da equipe `ferramentas-ux/dts-sites` (pastas `nitro10x/nitro10x_dez26` e
+  `nitro10x/10x-lpv-dez26-obrigado`), não por Worker: mudanças na página presencial vão por lá (ver o MANUAL.md de lá).
 - **Prévia:** https://joaoelias98.github.io/nitro-online-lp/
 - Toda mudança enviada ao GitHub aparece nos dois endereços em 1–2 min (HTML com cache de 60 s).
 - No domínio oficial o pixel da Meta dispara e o formulário gera lead real.
