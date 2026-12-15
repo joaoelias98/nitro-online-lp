@@ -20,6 +20,11 @@ responda em português, explique o que mudou em linguagem simples e mostre o res
   O formulário da presencial leva para a página de obrigado `lp.nitro10x.com.br/10x-lpv-dez26-obrigado/` (desde 07/12).
   Isso foi feito no repositório da equipe `ferramentas-ux/dts-sites` (pastas `nitro10x/nitro10x_dez26` e
   `nitro10x/10x-lpv-dez26-obrigado`), não por Worker: mudanças na página presencial vão por lá (ver o MANUAL.md de lá).
+- **10X Day (`/10xday_lpaplicacao`)**: Worker `nitro-10xday-jan` (rota `lp.nitro10x.com.br/10xday_lpaplicacao*`,
+  modo de falha "continuar"), código em `cloudflare/10xday-jan.js`. Pega a página ao vivo do `dts6-nitro10x` e só:
+  troca a data para 14/01, troca o ícone pelo X (servido pelo próprio Worker) e põe a dobra do vídeo do último 10X Day.
+  `SO_DUAS_DOBRAS = true` mostra só topo + vídeo; `false` traz o resto da página de volta.
+  **Pixel, Clarity, UTMs e botões "Fazer aplicação" ficam iguais ao original: não mexer.** Para desfazer: apagar a rota.
 - **Prévia:** https://joaoelias98.github.io/nitro-online-lp/
 - Toda mudança enviada ao GitHub aparece nos dois endereços em 1–2 min (HTML com cache de 60 s).
 - No domínio oficial o pixel da Meta dispara e o formulário gera lead real.
